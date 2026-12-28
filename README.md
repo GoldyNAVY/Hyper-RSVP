@@ -1,2 +1,24 @@
 # Hyper-RSVP
-Un RSVP hyper-polyvalent 
+
+Un RSVP hyper-polyvalent : lecteur haute vitesse, liseuse, traducteur et dictionnaire hors ligne, dans une seule page web.
+
+Codé par Evan Billet (l'illustrissime) · version r59 · 2026
+
+## Ce que fait l'appli
+
+- **Lecture rapide (RSVP)** et liseuse, avec bibliothèque et narration.
+- **Traducteur et dictionnaire hors ligne** pour des dizaines de langues vivantes, anciennes (hiéroglyphes, cunéiforme, sanskrit, latin, avestique…) et imaginaires.
+- **Traduction neuronale** sur l'appareil, avec des modèles téléchargés à la demande.
+- **Cours de langues**, fiches de révision, ChatBook (questions et résumés) et Tuteur IA.
+
+Il n'y a ni compte, ni publicité, ni traceur : les livres et les réglages restent sur l'appareil.
+
+## Utiliser
+
+Télécharge `index.html` (environ 30 Mo) et ouvre-le dans un navigateur récent : Chrome ou Edge 85, Firefox 90, Safari / iOS 16.4, ou plus récent.
+
+## Licence
+
+Licence Hyper-RSVP 1 : GPL 3 ou ultérieure, avec quatre conditions additionnelles (article 7). Le texte complet est dans [LICENCE.txt](LICENCE.txt).
+
+Les composants tiers (code, polices, dictionnaires, modèles) gardent chacun leur propre licence. La liste est dans l'appli : À propos → Licences et sources.
