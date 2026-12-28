@@ -8,7 +8,7 @@ Codé par Evan Billet (l'illustrissime) · version r59 · 2026
 
 - **Lecture rapide (RSVP)** et liseuse, avec bibliothèque et narration.
 - **Traducteur et dictionnaire hors ligne** pour des dizaines de langues vivantes, anciennes (hiéroglyphes, cunéiforme, sanskrit, latin, avestique…) et imaginaires.
-- **Traduction neuronale** sur l'appareil, avec des modèles téléchargés à la demande.
+- **Traduction neuronale** sur l'appareil, avec des modèles téléchargés à la demande, ou tout seuls en Wi-Fi quand une traduction en a besoin (réglage à décocher dans 🧠).
 - **Cours de langues**, fiches de révision, ChatBook (questions et résumés) et Tuteur IA.
 
 Il n'y a ni compte, ni publicité, ni traceur : les livres et les réglages restent sur l'appareil.
