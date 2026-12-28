@@ -15,10 +15,20 @@ Il n'y a ni compte, ni publicité, ni traceur : les livres et les réglages rest
 
 ## Utiliser
 
-Télécharge `index.html` (environ 30 Mo) et ouvre-le dans un navigateur récent : Chrome ou Edge 85, Firefox 90, Safari / iOS 16.4, ou plus récent.
+Ouvre **https://goldynavy.github.io/Hyper-RSVP/** dans un navigateur récent : Chrome ou Edge 85, Firefox 90, Safari / iOS 16.4, ou plus récent.
+
+Pour l'installer sur un téléphone Android : dans Chrome, menu ⋮ → « Ajouter à l'écran d'accueil » → « Installer ». Sur iPhone : dans Safari, bouton Partager → « Sur l'écran d'accueil ».
+
+Pour l'utiliser sans réseau, ouvre d'abord « Réglages → 📦 Hors ligne → Tout télécharger ».
+
+## Héberger une copie
+
+Tous les fichiers du dépôt vont ensemble : `index.html` charge les modules `pack-….txt` placés à côté. Les étapes sont dans [LISEZ-MOI.txt](LISEZ-MOI.txt).
 
 ## Licence
 
 Licence Hyper-RSVP 1 : GPL 3 ou ultérieure, avec quatre conditions additionnelles (article 7). Le texte complet est dans [LICENCE.txt](LICENCE.txt).
 
 Les composants tiers (code, polices, dictionnaires, modèles) gardent chacun leur propre licence. La liste est dans l'appli : À propos → Licences et sources.
+
+Voir aussi : [politique de confidentialité](https://goldynavy.github.io/Hyper-RSVP/confidentialite.html) · [licences des composants](https://goldynavy.github.io/Hyper-RSVP/licences.html).

@@ -1,0 +1,61 @@
+HYPER-RSVP — codé par Evan Billet (l'illustrissime) — À METTRE EN LIGNE À TON ADRESSE (GitHub Pages, gratuit, ≈ 5 minutes)
+
+Pourquoi : ouvert depuis les téléchargements d'Android, le fichier a une adresse « content:// ». Pour Chrome et Vivaldi, une telle
+page n'a pas d'adresse à elle : le navigateur lui interdit de garder quoi que ce soit (livres, positions, modèles de traduction).
+À une adresse web (https://…), tout est gardé, les modèles se téléchargent une fois pour toutes, et Hyper-RSVP s'installe comme
+une appli qui s'ouvre hors ligne. Seule l'appli est publiée : tes livres et tes données restent dans ton navigateur.
+
+Contenu du dossier
+  index.html               Hyper-RSVP : l'interface (3.2 Mo) — les modules lourds sont dans les fichiers pack-….txt
+  pack-z-engine.bf668ff77d.txt                  13.4 Mo  module : z-engine
+  pack-z-dico.e1811af175.txt                    10.3 Mo  module : z-dico
+  pack-z-freq.a77998956f.txt                     1.5 Mo  module : z-freq
+  pack-v-pdfworker.5782bde2ce.txt                0.3 Mo  module : v-pdfworker
+  pack-z-bergamot-wasm.aef3cd9820.txt            1.3 Mo  module : z-bergamot-wasm
+  (tous ces fichiers vont À LA RACINE du site, à côté d'index.html ; chacun pèse moins de 25 Mio : l'envoi depuis le
+   navigateur de GitHub, téléphone compris, les accepte — la page unique de ≈ 28,9 Mo dépasse cette limite)
+  sw.js                    ouverture hors ligne, mises à jour signalées
+  manifest.webmanifest     nom, couleurs et icônes de l'appli installée
+  icon-192.png, icon-512.png, icon-maskable-512.png   icônes
+  confidentialite.html     politique de confidentialité (FR + EN) — son adresse va dans la Play Console
+  licences.html            composants, polices, dictionnaires et modèles tiers, avec leurs licences
+  LICENCE.txt              licence du code d'Hyper-RSVP (GPL 3 ou ultérieure + conditions de l'article 7) et texte de la GPL 3
+  _config.yml, .nojekyll   pour que GitHub Pages publie le dossier .well-known/ (appli Android)
+
+Étapes (sur téléphone, si un bouton n'apparaît pas : menu du navigateur, ⋮ dans Chrome → « Version pour ordinateur »)
+  1. Compte GitHub gratuit : https://github.com/signup — ton nom d'utilisateur donnera l'adresse https://TON-NOM.github.io
+  2. Nouveau dépôt : https://github.com/new → nom : hyper-rsvp → « Public » → « Create repository »
+  3. Dans le dépôt : « uploading an existing file » (ou « Add file » → « Upload files ») → choisis les fichiers de ce dossier
+     (dézippe-le d'abord ; TOUS les fichiers, pack-….txt compris : en plusieurs envois si besoin) → « Commit changes »
+  4. « Settings » → « Pages » → « Source : Deploy from a branch » → « Branch » : main, « / (root) » → « Save »
+     (une ou deux minutes plus tard, l'adresse s'affiche en haut de la page « Pages »)
+  5. Ouvre https://TON-NOM.github.io/hyper-rsvp/ dans Chrome ou Vivaldi, puis installe-le sur l'écran d'accueil :
+       · Chrome : Hyper-RSVP propose lui-même « Installer » ; sinon menu ⋮ → « Ajouter à l'écran d'accueil »
+         (ou « Installer l'application ») → « Installer » ;
+       · Vivaldi : menu → « Ajouter à l'écran d'accueil » ;
+       · Chrome sur ordinateur : bouton d'installation à droite de la barre d'adresse.
+     Ensuite, ouvre toujours Hyper-RSVP par cette icône : il s'ouvre même sans réseau (grâce à sw.js).
+  6. Nouvelle version : « Add file » → « Upload files » avec le nouvel index.html, sw.js et les nouveaux pack-….txt → « Commit changes »
+     (les anciens pack-….txt peuvent être supprimés du dépôt : leurs noms ne servent plus).
+     À l'ouverture suivante, Hyper-RSVP propose « Recharger ». Bibliothèque, positions et modèles restent.
+
+Bon à savoir
+  · Ce qui a été importé en mode « content:// » n'a pas pu être gardé : réimporte tes livres à la nouvelle adresse (ou « Réglages →
+    Sauvegarde » depuis une autre installation qui les contient).
+  · Dans l'appli : « Réglages → 📲 Installer Hyper-RSVP… » dit si la copie hors ligne et le manifeste sont bien publiés ;
+    🧠 Traduction neuronale → « 🔎 Vérifier » teste ce que le navigateur permet (enregistrement, accès aux modèles).
+  · Tout autre hébergement statique en https convient aussi (même dossier, mêmes fichiers).
+
+POUR LE PLAY STORE (appli Android) — publier à la RACINE d'un site
+  L'appli Android (« activité web de confiance ») vérifie un fichier .well-known/assetlinks.json À LA RACINE du site : il faut donc
+  publier Hyper-RSVP à la racine, pas dans un sous-dossier. Avec GitHub Pages : nomme le dépôt exactement TON-NOM.github.io (étape 2),
+  l'adresse devient https://TON-NOM.github.io/ . Le reste (fichier assetlinks.json, emballage Android, fiche Play) est expliqué dans
+  le kit « hyper-rsvp-play » (LISEZ-MOI-PLAY.md).
+  Les fichiers commençant par un point (.nojekyll) peuvent être masqués par le gestionnaire de fichiers du téléphone : ce n'est pas
+  grave, _config.yml suffit.
+
+Version en plusieurs fichiers (r48)
+  · La première ouverture ne charge que l'interface (3.2 Mo au lieu de 29.9 Mo) ; le traducteur, le dictionnaire et les
+    lecteurs arrivent en arrière-plan (15 secondes après l'ouverture, sauf « économie de données »), puis restent sur l'appareil ;
+    « Réglages → 📦 Hors ligne → Tout télécharger » le fait sur demande. Avant de partir sans réseau, ouvre l'appli une minute.
+  · Le fichier unique rsvp-reader.html (hors de ce kit) reste disponible pour un usage sans site.

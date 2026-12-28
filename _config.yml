@@ -1,0 +1,2 @@
+# GitHub Pages : publier aussi le dossier .well-known/ (assetlinks.json de l'appli Android)
+include: [".well-known"]
