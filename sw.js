@@ -26,6 +26,7 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 })()));
 self.addEventListener('fetch', e => {
   const r = e.request;
+  if (r.method === 'POST' && key(r.url) === key('partage')) return e.respondWith(share(r));   // menu « Partager » d'Android
   if (r.method !== 'GET') return;
   if (new URL(r.url).origin !== self.location.origin) return;
   if (r.mode === 'navigate') return e.respondWith(page(e));
@@ -38,6 +39,18 @@ async function pack(r) {
   const res = await fetch(k, { credentials: 'same-origin' });
   if (res.ok) await c.put(k, res.clone());
   return res;
+}
+// reçu par « Partager » (share_target du manifeste) : gardé dans un cache à part, sur l'appareil, puis repris par la page (module WEBART)
+async function share(r) {
+  const to = q => Response.redirect(new URL('./?partage=' + q, self.registration.scope).href, 303);
+  try {
+    const f = await r.formData(), files = f.getAll('fichiers').filter(x => x && typeof x !== 'string' && x.size);
+    const c = await caches.open('rsvp-partage'), base = new URL('__partage__/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '/', self.registration.scope).href;
+    for (let i = 0; i < files.length; i++) await c.put(base + 'f' + i, new Response(files[i], { headers: { 'content-type': files[i].type || 'application/octet-stream' } }));
+    const s = k => { const v = f.get(k); return typeof v === 'string' ? v : ''; };
+    await c.put(base + 'meta', new Response(JSON.stringify({ title: s('titre'), text: s('texte'), url: s('lien'), files: files.map(x => ({ name: x.name || 'Document', type: x.type || '' })) }), { headers: { 'content-type': 'application/json' } }));
+    return to('1');
+  } catch (e) { return to('erreur'); }
 }
 async function tell() { for (const cl of await self.clients.matchAll({ type: 'window' })) cl.postMessage({ type: 'rsvp-update' }); }
 async function page(e) {

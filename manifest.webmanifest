@@ -36,5 +36,57 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./partage",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "titre",
+      "text": "texte",
+      "url": "lien",
+      "files": [
+        {
+          "name": "fichiers",
+          "accept": [
+            "application/epub+zip",
+            ".epub",
+            "application/pdf",
+            ".pdf",
+            "text/plain",
+            ".txt",
+            "text/markdown",
+            ".md",
+            "text/html",
+            ".html",
+            ".htm",
+            "application/xhtml+xml",
+            ".xhtml",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            ".docx",
+            "application/msword",
+            ".doc",
+            "application/vnd.oasis.opendocument.text",
+            ".odt",
+            "application/rtf",
+            "text/rtf",
+            ".rtf",
+            "application/x-mobipocket-ebook",
+            ".mobi",
+            "application/vnd.amazon.ebook",
+            ".azw",
+            ".azw3",
+            "application/x-fictionbook+xml",
+            ".fb2",
+            "image/vnd.djvu",
+            ".djvu",
+            ".djv",
+            "application/vnd.comicbook+zip",
+            "application/x-cbz",
+            ".cbz"
+          ]
+        }
+      ]
+    }
+  }
 }
