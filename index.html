@@ -8150,7 +8150,7 @@ self.onmessage = async function (ev) {
       el('div', { class: 'px-sec' }, el('h3', null, 'Justesse mesurée'),
         el('p', null, 'chrF++ contre des traductions humaines (phrases jamais utilisées pour régler quoi que ce soit), traducteur à règles → neuronal. Anglais ⇄ français : ' + BENCH_TXT),
         BENCH29_TXT ? el('p', null, BENCH29_TXT) : null,
-        el('p', { class: 'px-note' }, 'Espéranto et swahili : modèles OPUS-MT (université d\'Helsinki, licence CC BY 4.0), convertis pour ce moteur et servis par le site de Hyper-RSVP (≈ 25 à 50 Mo par sens). Sanskrit : modèle IndicTrans2 (≈ 240 à 290 Mo par sens), téléchargé de lui-même en Wi-Fi à la première traduction, comme les autres ; les strophes (॥) restent au traducteur à règles, meilleur pour les vers.'),
+        el('p', { class: 'px-note' }, 'Espéranto et swahili : modèles OPUS-MT (université d\'Helsinki, licence CC BY 4.0), convertis pour ce moteur et servis par le site de Hyper-RSVP (≈ 25 à 50 Mo par sens). Sanskrit : modèle IndicTrans2 (≈ 240 à 290 Mo par sens), téléchargé seulement sur demande (bouton « installer ») ; les strophes (॥) restent au traducteur à règles, meilleur pour les vers.'),
         el('p', { class: 'px-note' }, 'Mémoire : environ 0,5 Go pendant la traduction d\'un sens direct (anglais ⇄ une langue), environ 1 Go par l\'anglais ; tout est rendu 3 minutes après la dernière traduction. Catalogue de Mozilla du ' + CAT.date.slice(8, 10) + '/' + CAT.date.slice(5, 7) + '/' + CAT.date.slice(0, 4) + '. Licences : moteur Bergamot et modèles Mozilla, MPL 2.0.'))
     );
     try { if (typeof TGEMMA !== 'undefined') { const sec = W0.querySelector('#nmt-list').closest('.px-sec'); sec.after(TGEMMA.section()); } } catch (e) { console.warn('TGEMMA', e); }   // r57 : 🀄 TranslateGemma (chinois)
@@ -19297,7 +19297,6 @@ const ANCIENT = (() => {
     const M = MODELS[id];
     if (!M || M.local) return Promise.resolve(false);
     if (installed(id)) return Promise.resolve(true);
-    anSet(id, false);
     S(id).want = true; delete S(id).err; save();
     if (!queue.includes(id) && (!job || job.id !== id)) queue.push(id);
     emit(); kick();
@@ -19370,7 +19369,6 @@ const ANCIENT = (() => {
   }
   function pause(id) { if (job && (!id || job.id === id)) job.ac.abort(); if (!id) { for (const q of queue) S(q).paused = 1; queue = []; save(); emit(); } }
   async function remove(id) {
-    anSet(id, true);                                              // r61 : supprimé à la main : plus de téléchargement automatique
     if (job && job.id === id) job.ac.abort();
     queue = queue.filter(q => q !== id);
     unloadAll();
@@ -19692,25 +19690,6 @@ const ANCIENT = (() => {
     return out;
   }
   // ── branchement sur le module de traduction neuronale (NMT) : mêmes points d'entrée pour toute l'appli ──
-  // r61 — sanskrit : modèle neuronal téléchargé de lui-même (Wi-Fi), aux mêmes conditions que ceux de Mozilla ; jamais après une suppression à la main
-  const ANO = 'rsvp-anc-auto-non';
-  const anNo = () => { try { return JSON.parse(localStorage.getItem(ANO) || '[]') || []; } catch (e) { return []; } };
-  const anSet = (id, v) => { try { const a = anNo().filter(x => x !== id); if (v) a.push(id); localStorage.setItem(ANO, JSON.stringify(a)); } catch (e) {} };
-  let anT = 0, anK = '';
-  async function wantA(s, t) {
-    try {
-      const a = lc(s), b = lc(t), id = a !== b && (a === 'sa' ? 'saen' : b === 'sa' ? 'ensa' : '');
-      if (!id || !st.on || installed(BEST(id))) return false;
-      const k = id; if (k === anK && Date.now() - anT < 60000) return false; anK = k; anT = Date.now();
-      await restored;
-      if (installed(BEST(id)) || anNo().includes(id) || queue.includes(id) || (job && job.id === id) || (st.m[id] && st.m[id].want)) return false;
-      if (!NMT.isOn() || !NMT.autoOn() || !NMT.freeNet() || NMT.canStore() !== true) return false;
-      if (navigator.deviceMemory && navigator.deviceMemory < 4) return false;
-      try { const e = await navigator.storage.estimate(); if (e && e.quota && e.quota - (e.usage || 0) < MODELS[id].est * 4) return false; } catch (e) {}
-      toast('📥 Modèle neuronal ' + MODELS[id].name.toLowerCase() + ' (≈ ' + fmtB(MODELS[id].est) + ') : téléchargé en Wi-Fi pour traduire bien mieux. Réglage : 🧠 Traduction neuronale');
-      install(id); return true;
-    } catch (e) { console.warn('sanskrit : téléchargement automatique', e); return false; }
-  }
   // strophes (bloc avec ॥) : le traducteur à règles, meilleur que le modèle pour les vers classiques (itihāsa : 19,7 contre 14,6 au chrF++)
   function verseParts(parts) {
     const V = new Set(); let g = [], v = false; const end = () => { if (v) g.forEach(j => V.add(j)); g = []; v = false; };
@@ -19728,9 +19707,9 @@ const ANCIENT = (() => {
     hooked = true;
     N0 = { ok: NMT.ok, translate: NMT.translate, poolRun: NMT.poolRun, tagOf: NMT.tagOf, warm: NMT.warm, hintInto: NMT.hintInto, want: NMT.want };
     NMT.want = (s, t) => {
-      const a = lc(s), b = lc(t); wantA(a, b).catch(() => {});
-      if (a === 'sa' && b !== 'en') return N0.want('en', t);           // pont : anglais → langue voulue
-      if (b === 'sa' && a !== 'en') return N0.want(s, 'en');
+      const a = lc(s), b = lc(t);                                     // sanskrit : son modèle (≈ 240 à 290 Mo) ne vient que sur demande ; le pont, seulement s'il est installé
+      if (a === 'sa' && b !== 'en' && routeA(a, b)) return N0.want('en', t);           // pont : anglais → langue voulue
+      if (b === 'sa' && a !== 'en' && routeA(a, b)) return N0.want(s, 'en');
       return N0.want(s, t);
     };
     NMT.ok = (s, t) => !!routeA(s, t) || N0.ok(s, t);
