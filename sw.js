@@ -5,7 +5,7 @@
      nom contient une empreinte, donc ils ne changent jamais ; à l'activation, les packs qui ne servent plus sont effacés.
    · Seuls les fichiers de ce site passent par ici : modèles de traduction (Mozilla, Hugging Face) et voix neuronales n'y passent jamais. */
 const CACHE = 'hyper-rsvp-v1', PCACHE = 'hyper-rsvp-packs';
-const PACKS = ["pack-z-engine.52f885e02f.txt", "pack-z-dico.e1811af175.txt", "pack-z-freq.a77998956f.txt", "pack-v-pdfworker.5782bde2ce.txt", "pack-z-bergamot-wasm.aef3cd9820.txt"];
+const PACKS = ["pack-z-engine.c47cc99133.txt", "pack-z-dico.e1811af175.txt", "pack-z-freq.a77998956f.txt", "pack-v-pdfworker.5782bde2ce.txt", "pack-z-bergamot-wasm.aef3cd9820.txt"];
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 const key = u => { const x = new URL(u, self.registration.scope); x.search = ''; x.hash = ''; x.pathname = x.pathname.replace(/\/index\.html$/, '/'); return x.href; };
 const sig = r => ['etag', 'last-modified', 'content-length'].map(h => r.headers.get(h) || '').join('|');
