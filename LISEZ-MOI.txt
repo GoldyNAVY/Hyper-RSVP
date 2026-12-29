@@ -15,6 +15,7 @@ Contenu du dossier
   (tous ces fichiers vont À LA RACINE du site, à côté d'index.html ; chacun pèse moins de 25 Mio : l'envoi depuis le
    navigateur de GitHub, téléphone compris, les accepte — la page unique de ≈ 28,9 Mo dépasse cette limite)
   modeles/                 modèles neuronaux espéranto et swahili (≈ 160 Mo en tout, chaque fichier < 25 Mio), téléchargés à la demande
+  regard/                  suivi des yeux (≈ 7,7 Mo), téléchargé à la première utilisation de « 👁️ Regard »
   sw.js                    ouverture hors ligne, mises à jour signalées
   manifest.webmanifest     nom, couleurs et icônes de l'appli installée
   icon-192.png, icon-512.png, icon-maskable-512.png   icônes
