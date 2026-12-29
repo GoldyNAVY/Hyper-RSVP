@@ -2106,6 +2106,260 @@ body.rsvp-simple:not(.rsvp-more) #controls .ctrl-btn.primary{min-width:116px}
 .co-fc-grade .lx-btn[disabled]{opacity:.45}
 @media (prefers-reduced-motion:reduce){.co-fc-in{transition:none}}
 </style>
+<style id="theme-css">
+/* 🎨 thème de l'appli (29 déc. 2026) — le thème sombre d'origine reste tel quel ; les couleurs des deux autres sont calculées par THEME
+   (script « theme-js », juste après) ; ici, seulement ce qui ne se calcule pas. */
+.th-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.th-pick button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;border-radius:12px;border:2px solid var(--ln2);background:transparent;color:var(--tx);font:600 13px var(--lx-font);cursor:pointer;min-width:0}
+.th-pick button[aria-checked=true]{border-color:var(--ax)}
+.th-pick button:focus-visible{outline:2px solid var(--ax);outline-offset:2px}
+.th-pv{display:block;width:100%;height:52px;border-radius:8px;position:relative;overflow:hidden}
+.th-pv::before,.th-pv::after{content:'';position:absolute;left:10%;height:6px;border-radius:3px}
+.th-pv::before{top:13px;width:46%}.th-pv::after{top:29px;width:72%}
+.th-pv.dark{background:#000;box-shadow:inset 0 0 0 1px #333}.th-pv.dark::before{background:#E53935}.th-pv.dark::after{background:#8a8a8a}
+.th-pv.light{background:#f5f4f0;box-shadow:inset 0 0 0 1px #cfccc4}.th-pv.light::before{background:#E53935}.th-pv.light::after{background:#77746c}
+.th-pv.rimbow{background:#150b26;box-shadow:inset 0 0 0 1px #4a3270}.th-pv.rimbow::before,.th-pv.rimbow::after{background:linear-gradient(90deg,#ff6b6b,#ffa94d,#ffe066,#69db7c,#4dd4ff,#91a7ff,#e599f7)}
+
+html[data-theme=light]{color-scheme:light}
+/* clair : liseuse gardée sombre (nuit, console, pénombre) → ses barres gardent les gris clairs d'origine */
+html[data-theme=light] .rd-root:is(.th-night,.th-console,.th-dusk) :is(.rd-top,.rd-bot,.rd-sheet,.rd-tts,.rd-trpane){--bg0:#000;--bg1:#0a0a0a;--bg2:#111;--bg3:#181818;--ln:#1f1f1f;--ln2:#2a2a2a;--tx:#f2f2f2;--tx2:#bdbdbd;--tx3:#8a8a8a;--tx4:#5f5f5f}
+html[data-theme=light] :is(#pivot-top,#pivot-bot){background:#1a1a1a}
+html[data-theme=light] .rimbow-0{color:#d11313;text-shadow:none}
+html[data-theme=light] .rimbow-1{color:#b85600;text-shadow:none}
+html[data-theme=light] .rimbow-2{color:#8a6d00;text-shadow:none}
+html[data-theme=light] .rimbow-3{color:#08803a;text-shadow:none}
+html[data-theme=light] .rimbow-4{color:#007a99;text-shadow:none}
+html[data-theme=light] .rimbow-5{color:#2447e0;text-shadow:none}
+html[data-theme=light] .rimbow-6{color:#a100c9;text-shadow:none}
+html[data-theme=light] svg [stroke="#1f1f1f"]{stroke:#e6e3dc}
+html[data-theme=light] svg [stroke="#383835"]{stroke:#b9b5ab}
+html[data-theme=light] svg [fill="#8a8a8a"]{fill:#66635c}
+html[data-theme=light] .lx-btn.sp-btn:not(.sp-all){color:#fff}
+html[data-theme=light] .px-tog input[type=checkbox]{background:#cbc7be}
+html[data-theme=light] .px-tog input[type=checkbox]::after{background:#fff}
+html[data-theme=light] .px-tog input[type=checkbox]:checked{background:#f3b9b7}
+html[data-theme=light] .px-tog input[type=checkbox]:checked::after{background:var(--ax)}
+
+/* rimbow : une couleur d'arc-en-ciel par élément (--ax sert déjà partout de couleur d'accent) */
+html[data-theme=rimbow]{--ax:#ff6fb5;--rb:linear-gradient(90deg,#ff6b6b,#ffa94d,#ffe066,#69db7c,#4dd4ff,#91a7ff,#e599f7)}
+html[data-theme=rimbow] :is(.lx-nav,.lx-chip,.px-sec,.sx-sec,.sx-tile,.gm-tile,.gm-badge,.lx-group,.px-item,.lx-card,.cx-deck,.co-tile,.co-unit,.tb-group,.toggle-btn,.tip-wrap,.ctrl-btn,.lx-menu-it,.hist-row,.btn-ghost-lg):nth-child(7n+1){--ax:#ff6b6b}
+html[data-theme=rimbow] :is(.lx-nav,.lx-chip,.px-sec,.sx-sec,.sx-tile,.gm-tile,.gm-badge,.lx-group,.px-item,.lx-card,.cx-deck,.co-tile,.co-unit,.tb-group,.toggle-btn,.tip-wrap,.ctrl-btn,.lx-menu-it,.hist-row,.btn-ghost-lg):nth-child(7n+2){--ax:#ffa94d}
+html[data-theme=rimbow] :is(.lx-nav,.lx-chip,.px-sec,.sx-sec,.sx-tile,.gm-tile,.gm-badge,.lx-group,.px-item,.lx-card,.cx-deck,.co-tile,.co-unit,.tb-group,.toggle-btn,.tip-wrap,.ctrl-btn,.lx-menu-it,.hist-row,.btn-ghost-lg):nth-child(7n+3){--ax:#ffe066}
+html[data-theme=rimbow] :is(.lx-nav,.lx-chip,.px-sec,.sx-sec,.sx-tile,.gm-tile,.gm-badge,.lx-group,.px-item,.lx-card,.cx-deck,.co-tile,.co-unit,.tb-group,.toggle-btn,.tip-wrap,.ctrl-btn,.lx-menu-it,.hist-row,.btn-ghost-lg):nth-child(7n+4){--ax:#69db7c}
+html[data-theme=rimbow] :is(.lx-nav,.lx-chip,.px-sec,.sx-sec,.sx-tile,.gm-tile,.gm-badge,.lx-group,.px-item,.lx-card,.cx-deck,.co-tile,.co-unit,.tb-group,.toggle-btn,.tip-wrap,.ctrl-btn,.lx-menu-it,.hist-row,.btn-ghost-lg):nth-child(7n+5){--ax:#4dd4ff}
+html[data-theme=rimbow] :is(.lx-nav,.lx-chip,.px-sec,.sx-sec,.sx-tile,.gm-tile,.gm-badge,.lx-group,.px-item,.lx-card,.cx-deck,.co-tile,.co-unit,.tb-group,.toggle-btn,.tip-wrap,.ctrl-btn,.lx-menu-it,.hist-row,.btn-ghost-lg):nth-child(7n+6){--ax:#91a7ff}
+html[data-theme=rimbow] :is(.lx-nav,.lx-chip,.px-sec,.sx-sec,.sx-tile,.gm-tile,.gm-badge,.lx-group,.px-item,.lx-card,.cx-deck,.co-tile,.co-unit,.tb-group,.toggle-btn,.tip-wrap,.ctrl-btn,.lx-menu-it,.hist-row,.btn-ghost-lg):nth-child(7n){--ax:#e599f7}
+html[data-theme=rimbow] :is(.lx-top,#topbar){border-bottom:2px solid;border-image:var(--rb) 1}
+html[data-theme=rimbow] :is(.lx-title,#input-panel h2){background:var(--rb);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=rimbow] :is(.lx-btn:not(.ghost,.danger,.sp-all),.lx-fab,.btn-primary-lg,.lx-snack button,.memo-btn:not(.ghost),.nr-play){background:var(--rb);color:#14081f}
+html[data-theme=rimbow] :is(.px-sec,.sx-sec) h3{color:var(--ax)}
+html[data-theme=rimbow] .lx-nav .ic{filter:drop-shadow(0 0 5px var(--ax))}
+html[data-theme=rimbow] :is(.lx-chip,.toggle-btn,.ctrl-btn){border-color:color-mix(in srgb,var(--ax) 45%,transparent)}
+html[data-theme=rimbow] #prog-bar{background:var(--rb);opacity:.4}
+html[data-theme=rimbow] :is(.cv .bar>i,.gm-bar>i){background:var(--rb)}
+html[data-theme=rimbow] :is(.sm-lv.on,.rd-set .seg button.on,.cv .new){color:#14081f}
+</style>
+<script id="theme-js">
+/* 🎨 THÈME DE L'APPLI : sombre (d'origine), clair, rimbow — 29 déc. 2026
+   · L'appli est écrite en sombre, avec des centaines de couleurs en dur. Plutôt que de les recopier deux fois, ce bloc les CONVERTIT :
+     en clair, les gris s'inversent selon leur rôle (fond, texte, trait), les teintes sombres pâlissent, les textes colorés foncent
+     jusqu'à un contraste lisible ; en rimbow, les noirs deviennent violet nuit et le rouge suit --ax. Un panneau ajouté plus tard, écrit
+     en sombre comme les autres, est donc converti tout seul. En sombre, rien ne tourne : l'appli est exactement celle d'avant.
+   · Ne sont jamais touchés : les pages des livres (thèmes de la liseuse), les couvertures, les images agrandies, l'export.
+   · Un élément garde ses couleurs avec la classe « th-keep ». Choix gardé dans localStorage (rsvp-theme). */
+const THEME = (() => {
+  const KEY = 'rsvp-theme', IDS = ['dark', 'light', 'rimbow'];
+  const root = document.documentElement;
+  let cur = 'dark', obs = null;
+  const rules = [];                                   // [style, déclarations d'origine]
+  const seen = new Set();                             // feuilles déjà converties
+  let marks = new WeakMap(), refs = [];               // élément → { propriété: [origine, convertie] }
+
+  // ── couleurs ──
+  const TOK = /#[0-9a-f]{3,8}\b|rgba?\([^()]*\)/gi;
+  function parse(s) {
+    if (s[0] === '#') {
+      let x = s.slice(1); if (x.length < 5) x = [...x].map(c => c + c).join('');
+      if (x.length !== 6 && x.length !== 8) return null;
+      const n = i => parseInt(x.slice(i, i + 2), 16);
+      return [n(0), n(2), n(4), x.length === 8 ? n(6) / 255 : 1];
+    }
+    const m = s.match(/[\d.]+%?/g); if (!m || m.length < 3) return null;
+    const v = m.map(t => t.endsWith('%') ? parseFloat(t) / 100 : +t);
+    return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1];
+  }
+  function hsl([r, g, b]) {
+    r /= 255; g /= 255; b /= 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;
+    if (!d) return [0, 0, l * 100, 0];
+    const h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [h * 60, d / (1 - Math.abs(2 * l - 1)) * 100, l * 100, d];
+  }
+  function rgb(h, s, l) {
+    s /= 100; l /= 100; const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
+    return [f(0), f(8), f(4)];
+  }
+  const out = (c, a) => a >= 1 ? 'rgb(' + c.join(', ') + ')' : 'rgba(' + c.join(', ') + ', ' + Math.round(a * 1000) / 1000 + ')';
+  const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
+  const curve = (pts, x) => { for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [a, A] = pts[i - 1], [b, B] = pts[i]; return A + (B - A) * (x - a) / (b - a); } return pts[pts.length - 1][1]; };
+  const L_BG = [[0, 96], [3, 100], [6, 100], [7, 98.5], [9.5, 94], [13, 90], [20, 84], [35, 72], [60, 74], [100, 100]];
+  const L_FG = [[0, 0], [9, 7], [13, 55], [20, 50], [33, 42], [55, 36], [75, 27], [90, 14], [100, 8]];
+  const L_LN = [[0, 94], [8, 90], [17, 83], [27, 74], [40, 62], [60, 45], [100, 20]];
+  function dark2light(c, role, strong) {
+    const [h, s, l, chroma] = hsl(c), a = c[3], gray = chroma < .07;
+    if (role === 'shadow') return gray ? (l > 50 ? null : out([60, 50, 30], a * .3)) : null;
+    if (gray) {
+      if (Math.abs(l - 50) < 3 && a < 1) return null;             // voiles gris moyens : bons sur clair comme sur sombre
+      if (a < .8) return role === 'bg' ? (l > 50 ? out([0, 0, 0], a * .7) : null) : role === 'fg' ? (strong ? null : out(rgb(40, 6, curve(L_FG, l)), a)) : l > 50 ? out([0, 0, 0], a) : null;
+      if (role === 'fg') return strong ? null : out(rgb(40, 6, curve(L_FG, l)), a);
+      if (role === 'bg' && l >= 60) return null;
+      return out(rgb(43, role === 'bg' ? 14 : 10, curve(role === 'bg' ? L_BG : L_LN, l)), a);
+    }
+    if (role === 'fg') {
+      if (strong) return null;
+      let L = l, x = c.slice(0, 3);
+      while (L > 8 && 1.03 / (lum(x) + .05) < 4.6) { L -= 1.5; x = rgb(h, Math.min(s, 85), L); }
+      return out(x, a);
+    }
+    if (role === 'accent') { let L = l, x = c.slice(0, 3); while (L > 8 && 1.05 / (lum(x) + .05) < 3.9) { L -= 1.5; x = rgb(h, s, L); } return out(x, a); }
+    if (role === 'bg') return l < 21 && !strong && a >= .8 ? out(rgb(h, Math.min(s, 70), 97 - l * .45), a) : null;
+    return l < 32 ? out(rgb(h, Math.min(s, 55), 90 - l * .5), a) : null;
+  }
+  function dark2rimbow(c, role) {
+    const [h, s, l, chroma] = hsl(c), a = c[3];
+    if (role === 'shadow' || role === 'accent') return null;
+    if (chroma >= .07) {                                          // rouge de l'appli et ses teintes sombres → couleur de l'élément
+      if (h > 12 && h < 350 || s < 30) return null;
+      const p = l < 25 && role !== 'fg' ? 12 + l * 1.2 : l > 48 && l < 62 && s > 65 ? 100 : 0;
+      return !p ? null : p * a >= 99 ? 'var(--ax)' : 'color-mix(in srgb, var(--ax) ' + Math.round(p * a) + '%, ' + (l < 25 ? '#160c28' : 'transparent') + ')';
+    }
+    if (role === 'fg') return l > 10 && l < 58 ? out(rgb(265, 22, Math.max(60, l + 14)), a) : l >= 58 && l < 97 ? out(rgb(265, 45, l + 3), a) : null;
+    if (l > 45 || a < .8) return null;
+    return out(rgb(264, 48, role === 'bg' ? 7 + l * .75 : 12 + l * .85), a);
+  }
+
+  // ── une déclaration CSS : rôle d'après la propriété ──
+  function role(p) {
+    if (p === '--ax') return 'accent';
+    if (/^--rd-|^--g$|^--hl|^--s-|mask|text-shadow|filter|^content$|^src$/.test(p)) return null;
+    if (/^--/.test(p)) return /^--(tx|mut|c$)/.test(p) ? 'fg' : /^--ax/.test(p) ? 'fg' : /^--ln/.test(p) ? 'line' : /^--bg/.test(p) ? 'bg' : null;
+    if (/shadow/.test(p)) return 'shadow';
+    if (/background|^fill$/.test(p)) return 'bg';
+    if (/border|outline|stroke|column-rule/.test(p)) return 'line';
+    return /color$/.test(p) ? 'fg' : null;
+  }
+  const conv = (v, r, strong) => /url\(/i.test(v) ? v : v.replace(TOK, t => { const c = parse(t); return (c && (cur === 'light' ? dark2light(c, r, strong) : dark2rimbow(c, r))) || t; });
+  // fond vif, ou voile sombre posé sur une image : le texte blanc écrit dessus reste blanc
+  function strongBg(v) {
+    if (!v) return false; if (/var\(--ax\b/.test(v)) return !/color-mix/.test(v);
+    const t = v.match(TOK), c = t && parse(t[0]); if (!c) return false;
+    const [, s, l, ch] = hsl(c); return ch >= .07 ? c[3] > .5 && s > 35 && l > 16 && l < 75 : l < 40 && c[3] >= .5 && c[3] < .8;
+  }
+  function split(css) {                               // « a:b;c:d » en respectant parenthèses et guillemets
+    const res = []; let d = 0, q = '', s = 0;
+    for (let i = 0; i <= css.length; i++) {
+      const ch = css[i];
+      if (q) { if (ch === '\\') i++; else if (ch === q) q = ''; continue; }
+      if (ch === '"' || ch === "'") q = ch; else if (ch === '(') d++; else if (ch === ')') d--;
+      else if ((ch === ';' && !d) || i === css.length) { const x = css.slice(s, i).trim(); s = i + 1; const k = x.indexOf(':'); if (k > 0) res.push([x.slice(0, k).trim(), x.slice(k + 1).trim()]); }
+    }
+    return res;
+  }
+
+  function put(S, L) { for (const [p, v] of L) { const im = /\s*!important$/.test(v); S.setProperty(p, im ? v.replace(/\s*!important$/, '') : v, im ? 'important' : ''); } }
+
+  // ── feuilles de style ──
+  const SKIP = /\.cv\b|\.lx-card \.more|\.rimbow-|\.iz-|\.zs-|\.fx-|\.pt-|\.gz-|\.rd-dim|\.rd-bm|\.rd-col|\.lx-drop|\.gm-(conf|sw)|\.th-(pv|pick)|data-theme|#rsvp-pages-fab|::highlight/;
+  function sheet(list) {
+    for (const r of list) {
+      if (r.cssRules && r.cssRules.length && !r.selectorText) { if (!/keyframes/i.test(r.constructor.name)) sheet(r.cssRules); continue; }
+      if (!r.style || !r.selectorText || SKIP.test(r.selectorText)) continue;
+      const css = r.style.cssText; if (!/#[0-9a-f]{3}|rgba?\(/i.test(css)) continue;
+      const D = split(css), bg = D.find(d => d[0] === 'background' || d[0] === 'background-color' || d[0] === 'background-image'), st = !!bg && strongBg(bg[1]);
+      const white = st && D.some(d => d[0] === 'color' && /#fff|255, 255, 255/.test(d[1]));
+      const old = [], neu = [];                       // propriété par propriété : réécrire cssText perdrait des raccourcis à variables (font:… var(…))
+      D.forEach(([p, v], i) => {
+        if (cur === 'rimbow' && p === '--ax') return;
+        const k = role(p), n = k ? conv(v, k, k === 'fg' ? st : white) : v; if (n === v) return;
+        old.push([p, v]); neu.push([p, n]);
+        for (const d of D.slice(i + 1)) if (d[1] && d[0].startsWith(p + '-') && !role(d[0])) { old.push(d); neu.push(d); }
+      });
+      if (neu.length) { rules.push([r.style, old]); put(r.style, neu); }
+    }
+  }
+  function sheets() {
+    for (const s of document.styleSheets) {
+      if (seen.has(s) || !s.ownerNode || s.ownerNode.id === 'theme-css' || !document.head.contains(s.ownerNode)) continue;
+      try { const l = s.cssRules; if (!l.length) continue; seen.add(s); sheet(l); } catch (e) { console.warn('THEME', e); }
+    }
+  }
+
+  // ── styles posés sur les éléments ──
+  const PROPS = ['color', 'background-color', 'background-image', 'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color', 'box-shadow'];
+  const KEEP = '.rd-col,.cv,.fx-pg,.pt-ov,.iz-root,.gm-conf,.gm-sw,.th-keep,.themes,.cols';
+  function one(el) {
+    const S = el.style; if (!S || !S.length) return;
+    if (el === root) { if (cur === 'light') fix(el, S, '--ax', 'accent', false); return; }
+    if (!/#|rgb/.test(S.cssText) || el.closest(KEEP)) return;
+    const M = marks.get(el), now = p => { const v = S.getPropertyValue(p); return M && M[p] && M[p][1] === v ? M[p][0] : v; };
+    const st = strongBg(now('background-color')) || strongBg(now('background-image'));
+    for (const p of PROPS) fix(el, S, p, role(p), p === 'color' ? st : st && /^rgb\(255, 255, 255\)$/.test(now('color')));
+  }
+  function fix(el, S, p, r, st) {
+    const v = S.getPropertyValue(p); if (!v || !/#|rgb/.test(v)) return;
+    let M = marks.get(el); if (M && M[p] && M[p][1] === v) return;
+    const n = conv(v, r, st); if (n === v) return;
+    S.setProperty(p, n, S.getPropertyPriority(p));
+    if (!M) { marks.set(el, M = {}); refs.push(new WeakRef(el)); if (refs.length > 4000) refs = refs.filter(x => x.deref()); }
+    M[p] = [v, S.getPropertyValue(p)];
+  }
+  function tree(n) {
+    if (n.nodeType !== 1) return;
+    if (n.tagName === 'STYLE' || n.tagName === 'LINK') { sheets(); return; }
+    if (n.hasAttribute('style')) one(n);
+    if (n.firstElementChild) for (const e of n.querySelectorAll('[style]')) one(e);
+  }
+  function start() {
+    sheets(); one(root); if (document.body) tree(document.body);
+    obs = new MutationObserver(L => { for (const m of L) { if (m.type === 'attributes') one(m.target); else if (m.target.id !== 'word-wrap') { if (m.target.tagName === 'STYLE') sheets(); for (const n of m.addedNodes) tree(n); } } });
+    obs.observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] });
+  }
+  function stop() {
+    if (obs) { obs.disconnect(); obs = null; }
+    for (const [s, old] of rules) put(s, old);
+    rules.length = 0; seen.clear();
+    for (const w of refs) { const el = w.deref(), M = el && marks.get(el); if (M) for (const p in M) if (el.style.getPropertyValue(p) === M[p][1]) el.style.setProperty(p, M[p][0], el.style.getPropertyPriority(p)); }
+    refs = []; marks = new WeakMap();
+  }
+
+  function apply(id) {
+    if (!IDS.includes(id)) id = 'dark';
+    if (id === cur && root.dataset.theme) return;
+    stop(); cur = id; root.dataset.theme = id;
+    const bar = { dark: '#000000', light: '#f6f5f2', rimbow: '#110920' }[id];
+    for (const [n, v] of [['theme-color', bar], ['color-scheme', id === 'light' ? 'light' : 'dark']]) { const m = document.querySelector('meta[name="' + n + '"]'); if (m) m.content = v; }
+    if (id !== 'dark') start();
+  }
+  // choix de la personne : gardé, et la liseuse suit (jour ⇄ nuit) si elle n'a pas un thème à elle (sépia, console, pénombre)
+  function set(id) {
+    apply(id);
+    try { localStorage.setItem(KEY, JSON.stringify(cur)); } catch (e) {}
+    try { const R = READER._, want = cur === 'light' ? 'day' : 'night'; if (/^(day|night)$/.test(R.S.theme) && R.S.theme !== want) { R.S.theme = want; R.saveS(); R.applySettings(true); } } catch (e) {}
+  }
+  function section(h) {
+    const N = [['dark', 'Sombre'], ['light', 'Clair'], ['rimbow', 'Rimbow']];
+    const box = h('div', { class: 'th-pick', role: 'radiogroup', 'aria-label': 'Thème de l\'appli' });
+    const paint = () => { for (const b of box.children) b.setAttribute('aria-checked', String(b.dataset.th === cur)); };
+    for (const [id, name] of N) box.append(h('button', { type: 'button', role: 'radio', 'data-th': id, onclick: () => { set(id); paint(); } }, h('span', { class: 'th-pv ' + id, 'aria-hidden': 'true' }), name));
+    paint();
+    return h('div', { class: 'px-sec', id: 'set-theme' }, h('h3', null, '🎨 Thème de l\'appli'),
+      h('p', null, 'Pour toute l\'appli : bibliothèque, menus, RSVP et panneaux. Les pages des livres passent en jour ou en nuit avec lui ; tu peux toujours leur donner un autre thème dans le lecteur (Aa).'), box);
+  }
+  let first = 'dark'; try { const v = localStorage.getItem(KEY); if (v) first = JSON.parse(v); } catch (e) {}
+  try { apply(first); } catch (e) { console.warn('THEME', e); }
+  return { set, section, get id() { return cur; } };
+})();
+</script>
 </head>
 <body>
 
@@ -14325,6 +14579,7 @@ const PANELS = (() => {
     const books = await LIBDB.all('books');
     const tog = (label, small, key, def, f) => { const c = h('input', { type: 'checkbox', checked: LIBDB.lsGet(key, def) }); c.onchange = () => { LIBDB.lsSet(key, c.checked); if (f) f(c.checked); }; return h('label', { class: 'px-tog' }, h('span', null, label, small ? h('small', null, small) : null), c); };
     W.append(
+      typeof THEME !== 'undefined' ? THEME.section(h) : '',   // 🎨 sombre, clair, rimbow
       typeof UILANG !== 'undefined' ? UILANG.section(h) : null, typeof NEURO !== 'undefined' ? NEURO.section(h) : null, typeof SUPREME !== 'undefined' ? SUPREME.section(h) : null, typeof KEEP !== 'undefined' ? KEEP.section(h) : null, typeof NMTSEC !== 'undefined' && NMTSEC ? NMTSEC.section(h) : null, typeof TGEMMA !== 'undefined' ? TGEMMA.section() : null, typeof ANCIENT !== 'undefined' ? ANCIENT.section(h) : null, typeof WIKT !== 'undefined' ? WIKT.section(h) : null, typeof READPLUS !== 'undefined' ? READPLUS.settings(h) : null, h('div', { class: 'px-sec px-dir' }, h('h3', null, '📖 Lecture'), h('p', null, 'Sens de lecture des livres et des PDF : à l\'horizontale (pages tournées, comme un livre) ou à la verticale (défilement continu). Tu le retrouves aussi dans le lecteur (Aa, et le menu ⋮).'),
         READER._.dirBox ? READER._.dirBox(() => { P.close(); PANELS.settings(); }) : null),
       (typeof PACKS !== 'undefined' && PACKS.active() && PACKS.section(h)) || '',
@@ -22965,6 +23220,8 @@ const UI_SEED = (() => {
   const subOr = x => { const t = sub(x); return t == null ? x : t; };
   const isLang = n => { try { return typeof LANGUAGES !== 'undefined' && LANGUAGES.some(l => l.name === n || l.name.replace(/\s*[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F]+$/u, '').trim() === n); } catch (e) { return false; } };   // r50
   const RULES = [
+    [/^(Thème de l'appli|Sombre|Clair|Rimbow)$/, m => ({ 'Sombre': 'Dark', 'Clair': 'Light', 'Rimbow': 'Rimbow' })[m[1]] || 'App theme'],   // 🎨 thème
+    [/^Pour toute l'appli : bibliothèque, menus, RSVP et panneaux\. Les pages des livres/, () => 'For the whole app: library, menus, RSVP and panels. Book pages switch to day or night with it; you can still give them another theme in the reader (Aa'],
     [/^(lun|mar|mer|jeu|ven|sam|dim)\. #$/, m => WD[m[1]] + ' #'],
     [/^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) # (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)( #)?$/, m => WL[m[1]] + ' # ' + ML[m[2]] + (m[3] || '')],
     [/^(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)( #)?$/, m => ML[m[1]] + (m[2] || '')],
