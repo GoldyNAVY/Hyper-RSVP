@@ -7,7 +7,7 @@ une appli qui s'ouvre hors ligne. Seule l'appli est publiée : tes livres et tes
 
 Contenu du dossier
   index.html               Hyper-RSVP : l'interface (3.2 Mo) — les modules lourds sont dans les fichiers pack-….txt
-  pack-z-engine.c36c5e96c7.txt                  20.6 Mo  module : z-engine
+  pack-z-engine.52f885e02f.txt                  22.1 Mo  module : z-engine
   pack-z-dico.e1811af175.txt                    10.3 Mo  module : z-dico
   pack-z-freq.a77998956f.txt                     1.5 Mo  module : z-freq
   pack-v-pdfworker.5782bde2ce.txt                0.3 Mo  module : v-pdfworker
